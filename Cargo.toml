@@ -1,0 +1,9 @@
+[package]
+name = "bba"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Paper-only point-in-time strategy replay"
+
+[profile.release]
+overflow-checks = true

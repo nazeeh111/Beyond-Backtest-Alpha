@@ -1,0 +1,8 @@
+/target/
+/scratch/
+/.stackplus-review/
+__pycache__/
+*.log
+*.aux
+*.out
+.DS_Store
