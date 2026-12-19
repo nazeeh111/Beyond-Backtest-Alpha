@@ -1,0 +1,218 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\title{When Should an Autonomous Researcher\\ Stop Searching for a Trading Strategy?}
+\author{Anonymous}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\begin{abstract}
+We compare four uses of a fixed research allowance after observing the same
+paper trading history. A researcher can expand the candidate set, stress
+the incumbent, deploy it, or abandon the search. We cross five proposal
+sources with two blinded selectors on 48 development paths and 48
+independent paths with changed mechanisms. A learned allocation rule
+improved mean utility by \$0.751 per block over the best fixed development
+policy, with a stratified 95\% bootstrap interval of \$0.595 to \$0.907.
+The improvement came from skipping searches. Relative to untouched cash,
+the estimated gain was \$0.096 and its interval included zero. All 65 false
+promotions involved a signal that disappeared after training. A historical
+execution check produced no learned deployments. These results concern
+a controlled simulation with frozen proposals. Forward evaluation remains
+unfinished.
+\end{abstract}
+
+\section{The decision after the first backtest}
+Consider a researcher with enough time to evaluate four more strategies.
+A high training score could reflect a durable signal, a transient pattern,
+or a favorable assumption about execution. Which use of the remaining
+allowance has the best payoff? Comparing research programs on different
+price paths would conflate their choices with their opportunities.
+
+We hold the path, initial pool, information cutoff and remaining allowance
+fixed within each fork. The unit of inference is the simulated path.
+The same price changes drive all counterfactuals on that path.
+We separate proposal generation from selection by passing anonymous
+scores to both selectors. Since repeated selection on the same outcomes
+can induce data snooping \cite{white}, we choose the comparator on
+development paths and reserve an entire mechanism change for transfer.
+
+\paragraph{Scope.}
+Each decision concerns simulated trades within one short block. A dollar
+of utility denotes one dollar of net paper profit after a drawdown penalty
+and a specified opportunity cost. We do not annualize these numbers.
+A researcher who never starts earns zero. Abandoning an existing project
+still incurs its initial cost. This distinction matters when comparing
+selective deployment with cash.
+
+\newpage
+\section{Design and implementation}
+\textbf{Markets.} Each split contains 12 independent paths per class.
+Each path comprises three chronological blocks of 48 eight-event windows
+with one embargo window between blocks. The first block supports search,
+the second supports diagnosis, and the third scores all decisions. The
+simulator withholds class labels from selectors. Quotes expose the best
+bid and ask and their depths. We use signed executions and depth differences
+as order flow proxies \cite{cont}. A price unit is 0.0001 dollars.
+
+Let $a,b,c\in\{-1,1\}$ be independent signs of depth imbalance, trade
+flow and a price impulse in the drift mechanism. On tradable paths the simulator adds 200 price
+units times $a$ to each of four post-entry increments in development.
+On transfer it adds 250 units times $b$ when $a=b$, and $-250c$ otherwise.
+The maximum half spread rises from 100 to 150 units. Spurious paths
+lose their drift after training. Artifact paths move with trade flow
+before a baseline order can benefit, at entry in development and at the
+signal event in transfer. Null paths lack predictive drift. These classes
+are properties of the generator. A particular strategy can lose even
+when drift exists.
+
+\textbf{Candidates.} Five fresh GPT-6.3 Astra worker calls received the
+same feature menu and no market observations. One returned eight IDs,
+two returned four each independently, and a pair proposed three each
+with a one-way handoff. We retain the independent duplicate. A statistical
+screen selects the polarity of four factors using training profits plus
+explicit friction. A one-generation evolutionary screen mutates thresholds
+of the two highest scoring founders. Development selects the statistical
+threshold and evolutionary founders from two presets each. Reordering
+the Astra lists leaves the final search union unchanged, so their preset
+ties resolve to the first order. These are single proposal samples.
+
+\textbf{Budget and blinding.} Four of eight credits precede each fork.
+Each attempted proposal consumes one, including a duplicate or failed
+attempt. Sending and receiving the team brief each consume one. The
+selectors rank unique candidates by utility before research cost or by
+that score less a forecast half width. An opaque tie key resolves equality.
+The latter selector uses $2\sqrt{8}$ times the sample standard deviation
+of eight contiguous six-window profit sums. This is a dispersion heuristic.
+Selectors receive neither proposer identity nor test outcomes.
+
+\textbf{Actions.} Commit keeps the leader. Search spends four credits on
+expansion and reranks the union. Challenge reserves four credits to replay
+the initial pool under joint stress, keeping the original leader only if its
+diagnostic utility before research cost is positive. Cash stops immediately.
+The controller selects the best development action within each of four
+bins defined by positive initial leader utility and at least 24 trades.
+All branches face the same final block.
+
+\textbf{Commitments.} We timestamped the scorer and protocol in Git,
+then committed the transfer and historical forecasts before diagnostic
+replay and the selected decisions before scoring. Tape digests bind each
+partition. This separation is enforced by the order of the study runs.
+It offers no independent protection from an investigator who inspects
+the public generator. The learned model never trains on transfer scores.
+The two adaptive screens can use initial training results to generate
+new candidates. The Astra lists are frozen, so their feedback enters
+only through the common selectors and controller.
+
+\newpage
+\section{Evaluation and transfer}
+Each account starts flat at \$10,000. Two events supply the signal.
+Entry crosses at event three for up to three shares, capped by the smaller
+displayed depth. Exit at event seven clears inventory. We mark long
+positions to bid and shorts to ask. We charge \$0.001 per share per leg
+and penalize residual exit size beyond displayed depth. No return label
+or position crosses a window. An independent implementation reconstructs
+the ledger from the event stream. With signed fills $q_t$, prices $p_t$,
+fees $f_t$, liquidation equity $E_t$, and spent credits $n$, in dollars,
+\begin{align}
+ C_t&=C_{t-1}-q_t p_t-f_t, & I_t&=I_{t-1}+q_t,\\
+ U&=C_T-C_0-0.25D-0.01n, & D&=\max_{s\le t}(E_s-E_t).
+\end{align}
+
+Development mean utility was 0.495 for search, 0.453 for commit,
+$-0.045$ for challenge and $-0.040$ for abandonment. We therefore
+compare with fixed search. The learned rule searches only in the positive,
+active bin. On transfer it searches 150 times and stops 330 times.
+
+\begin{center}
+\input{plot.tex}
+\parbox{0.92\linewidth}{\small Figure 1. Mean utility in dollars over the
+480 transfer decisions. The vertical line is untouched cash. The cash
+bar includes four credits already spent at the fork.}
+\end{center}
+
+For path $i$, average the ten paired differences before resampling,
+\[
+ \Delta_i=\frac{1}{10}\sum_{j=1}^{10}
+       (U_{ij}^{\mathrm{learned}}-U_{ij}^{\mathrm{search}}).
+\]
+We resample whole paths within class 4,000 times. The lower endpoint
+of the percentile interval for the mean difference, $[0.595,0.907]$, exceeds the
+prespecified \$0.10 margin. An exploratory comparison with untouched
+cash gives $[-0.084,0.277]$. Challenge, the best fixed action in
+hindsight, earned $-0.010$. Choosing it after transfer would change
+the estimand.
+
+Mean learned profit after execution was 0.265. Explicit fees and modeled
+slippage of 0.144 were already deducted. Mean research cost was 0.053
+and mean maximum drawdown was 0.467. Regret against the best realized
+action per fork averaged 0.620, versus 1.371 for fixed search. Flipping
+directions on a fixed timestamp mask while preserving participation and
+size gave $-1.119$. The same mask flips 26 of 48 windows across paths.
+
+\newpage
+\section{Failure modes and external validity}
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Proposal source & Score & Guarded & Mean & False / 72\\
+\midrule
+Solo Astra & 0.135 & 0.406 & 0.270 & 16\\
+Independent pool & 0.354 & 0.441 & 0.397 & 16\\
+Collaborating pair & $-0.066$ & 0.197 & 0.065 & 14\\
+Statistical & $-0.201$ & $-0.193$ & $-0.197$ & 10\\
+Evolutionary & $-0.088$ & $-0.024$ & $-0.056$ & 9\\
+\bottomrule
+\end{tabular}
+
+\parbox{0.91\linewidth}{\small Table 1. Learned utility by blinded selector
+and false deployments on negative controls. Each source sees the same
+48 paths. Guarded selection subtracts forecast dispersion.}
+\end{center}
+Only the independent pool versus statistical contrast survived Bonferroni
+correction across ten paired comparisons (difference 0.594, adjusted
+$p=0.035$, 9,999 sign draws assuming symmetric path differences).
+This inference holds the proposals fixed. Credits equalize opportunities,
+including coordination, but worker token counts, physical compute and
+monetary inference costs were unavailable. No general ranking of model
+teams follows.
+
+\textbf{Calibration.} The rule promoted 85 of 120 tradable cells and
+65 of 120 spurious cells, with mean utility 2.068 and $-1.604$ respectively.
+It rejected all null and artifact cells. Pre-diagnostic rival forecasts
+of repeating training profit or losing explicit friction had mean absolute
+errors of 1.568 and 1.537 for the initial leaders. The qualitative stress
+prediction implied a veto for fragile leaders. Joint stress rejected 233 of
+250 positive-profit leaders. For deployed learned decisions, persistence
+forecasts after research costs had mean absolute error 3.485 and heuristic
+coverage 39.3\%. Including cash inflated coverage to 81.0\%.
+
+\textbf{Execution.} Learned utility fell to $-0.105$ with one extra event
+of latency, $-0.508$ with wider spreads or higher fees, $-0.025$ with
+two units of queue depletion, 0.069 with a one-share cap, $-0.847$ with
+size-dependent impact and $-0.427$ under joint stress. Queue depletion
+is a liquidity haircut. We cannot identify true queue priority.
+
+\textbf{Historical and prospective checks.} On the first 1,168 valid
+unique timestamps from noon in the 21 June 2012 AMZN LOBSTER sample
+\cite{lobster}, all ten learned cells stopped ($-0.040$ each). Fixed search
+averaged $-1.520$. One segment cannot validate profitability. The frozen
+prospective noon test after 31 December 2026 remains unfinished.
+
+\begingroup\small
+\begin{thebibliography}{3}
+\bibitem{white} H. White. A reality check for data snooping.
+\emph{Econometrica} 68, 1097--1126 (2000). \href{https://doi.org/10.1111/1468-0262.00152}{doi:10.1111/1468-0262.00152}.
+\bibitem{cont} R. Cont, A. Kukanov and S. Stoikov. The price impact of order
+book events. \emph{Journal of Financial Econometrics} 12, 47--88 (2014).
+\href{https://doi.org/10.1093/jjfinec/nbt003}{doi:10.1093/jjfinec/nbt003}.
+\bibitem{lobster} LOBSTER. \href{https://php.lobsterdata.com/info/DataStructure.php}{Data structure and output specification}. Nasdaq limit order book reconstruction.
+\end{thebibliography}
+\endgroup
+\end{document}
