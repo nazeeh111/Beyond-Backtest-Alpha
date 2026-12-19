@@ -6,6 +6,7 @@ if [[ -z "${BBA:-}" ]]; then
   cargo build --offline --locked --release
   export BBA="${CARGO_TARGET_DIR:-target}/release/bba"
 fi
+python3 study/checks.py check
 for phase in prior plan score; do
   python3 study/run.py dev "$phase"
 done
@@ -16,7 +17,8 @@ for phase in prior plan score; do
   python3 study/seal.py "$phase"
 done
 python3 study/report.py
-for item in transfer.json verdicts.csv; do cmp "evidence/$item" "$RUN/$item"; done
+python3 study/checks.py extra
+for item in checks.json transfer.json verdicts.csv; do cmp "evidence/$item" "$RUN/$item"; done
 if [[ -n "${DATA:-}" ]]; then cmp evidence/history.json "$RUN/history.json"; fi
 cmp paper/plot.tex "$RUN/plot.tex"
 python3 study/trace.py transfer03 solo max learned
