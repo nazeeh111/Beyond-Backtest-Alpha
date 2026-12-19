@@ -1,0 +1,304 @@
+{
+  "classes": {
+    "historical": {
+      "actions": {
+        "cash": 10
+      },
+      "control": -0.04,
+      "covered": 1,
+      "drag": 0.0,
+      "drawdown": 0.0,
+      "error": 0.0,
+      "false_count": 0,
+      "forecast": -0.04,
+      "negative_n": 0,
+      "pnl": 0.0,
+      "promoted": 0,
+      "regret": 0.0,
+      "research": 0.04,
+      "trades": 0,
+      "utility": -0.04
+    }
+  },
+  "cross": {
+    "evo_guard": -0.04,
+    "evo_max": -0.04,
+    "pool_guard": -0.04,
+    "pool_max": -0.04,
+    "solo_guard": -0.04,
+    "solo_max": -0.04,
+    "stat_guard": -0.04,
+    "stat_max": -0.04,
+    "team_guard": -0.04,
+    "team_max": -0.04
+  },
+  "policies": {
+    "cash": {
+      "actions": {
+        "cash": 10
+      },
+      "control": -0.04,
+      "covered": 1,
+      "drag": 0.0,
+      "drawdown": 0.0,
+      "error": 0.0,
+      "false_count": 0,
+      "forecast": -0.04,
+      "negative_n": 0,
+      "pnl": 0.0,
+      "promoted": 0,
+      "regret": 0.0,
+      "research": 0.04,
+      "trades": 0,
+      "utility": -0.04
+    },
+    "challenge": {
+      "actions": {
+        "challenge": 10
+      },
+      "control": -0.08,
+      "covered": 1,
+      "drag": 0.0,
+      "drawdown": 0.0,
+      "error": 0.0,
+      "false_count": 0,
+      "forecast": -0.08,
+      "negative_n": 0,
+      "pnl": 0.0,
+      "promoted": 0,
+      "regret": 0.04,
+      "research": 0.08,
+      "trades": 0,
+      "utility": -0.08
+    },
+    "commit": {
+      "actions": {
+        "commit": 10
+      },
+      "active_coverage": 0,
+      "active_mae": 1.4136,
+      "control": -1.966,
+      "covered": 0,
+      "drag": 0.0168,
+      "drawdown": 1.4688,
+      "error": -1.4136,
+      "false_count": 0,
+      "forecast": -0.0952,
+      "negative_n": 0,
+      "pnl": -1.4688,
+      "promoted": 1,
+      "regret": 1.836,
+      "research": 0.04,
+      "trades": 2.8,
+      "utility": -1.876
+    },
+    "fixed": {
+      "actions": {
+        "search": 10
+      },
+      "active_coverage": 0,
+      "active_mae": 1.152,
+      "control": -1.595,
+      "covered": 0,
+      "drag": 0.012,
+      "drawdown": 1.152,
+      "error": -1.152,
+      "false_count": 0,
+      "forecast": -0.08,
+      "negative_n": 0,
+      "pnl": -1.152,
+      "promoted": 1,
+      "regret": 1.48,
+      "research": 0.08,
+      "trades": 2,
+      "utility": -1.52
+    },
+    "learned": {
+      "actions": {
+        "cash": 10
+      },
+      "control": -0.04,
+      "covered": 1,
+      "drag": 0.0,
+      "drawdown": 0.0,
+      "error": 0.0,
+      "false_count": 0,
+      "forecast": -0.04,
+      "negative_n": 0,
+      "pnl": 0.0,
+      "promoted": 0,
+      "regret": 0.0,
+      "research": 0.04,
+      "trades": 0,
+      "utility": -0.04
+    },
+    "search": {
+      "actions": {
+        "search": 10
+      },
+      "active_coverage": 0,
+      "active_mae": 1.152,
+      "control": -1.595,
+      "covered": 0,
+      "drag": 0.012,
+      "drawdown": 1.152,
+      "error": -1.152,
+      "false_count": 0,
+      "forecast": -0.08,
+      "negative_n": 0,
+      "pnl": -1.152,
+      "promoted": 1,
+      "regret": 1.48,
+      "research": 0.08,
+      "trades": 2,
+      "utility": -1.52
+    }
+  },
+  "pools": {
+    "evo": {
+      "actions": {
+        "cash": 2
+      },
+      "control": -0.04,
+      "covered": 1,
+      "drag": 0.0,
+      "drawdown": 0.0,
+      "error": 0.0,
+      "false_count": 0,
+      "forecast": -0.04,
+      "negative_n": 0,
+      "pnl": 0.0,
+      "promoted": 0,
+      "regret": 0.0,
+      "research": 0.04,
+      "trades": 0,
+      "utility": -0.04
+    },
+    "pool": {
+      "actions": {
+        "cash": 2
+      },
+      "control": -0.04,
+      "covered": 1,
+      "drag": 0.0,
+      "drawdown": 0.0,
+      "error": 0.0,
+      "false_count": 0,
+      "forecast": -0.04,
+      "negative_n": 0,
+      "pnl": 0.0,
+      "promoted": 0,
+      "regret": 0.0,
+      "research": 0.04,
+      "trades": 0,
+      "utility": -0.04
+    },
+    "solo": {
+      "actions": {
+        "cash": 2
+      },
+      "control": -0.04,
+      "covered": 1,
+      "drag": 0.0,
+      "drawdown": 0.0,
+      "error": 0.0,
+      "false_count": 0,
+      "forecast": -0.04,
+      "negative_n": 0,
+      "pnl": 0.0,
+      "promoted": 0,
+      "regret": 0.0,
+      "research": 0.04,
+      "trades": 0,
+      "utility": -0.04
+    },
+    "stat": {
+      "actions": {
+        "cash": 2
+      },
+      "control": -0.04,
+      "covered": 1,
+      "drag": 0.0,
+      "drawdown": 0.0,
+      "error": 0.0,
+      "false_count": 0,
+      "forecast": -0.04,
+      "negative_n": 0,
+      "pnl": 0.0,
+      "promoted": 0,
+      "regret": 0.0,
+      "research": 0.04,
+      "trades": 0,
+      "utility": -0.04
+    },
+    "team": {
+      "actions": {
+        "cash": 2
+      },
+      "control": -0.04,
+      "covered": 1,
+      "drag": 0.0,
+      "drawdown": 0.0,
+      "error": 0.0,
+      "false_count": 0,
+      "forecast": -0.04,
+      "negative_n": 0,
+      "pnl": 0.0,
+      "promoted": 0,
+      "regret": 0.0,
+      "research": 0.04,
+      "trades": 0,
+      "utility": -0.04
+    }
+  },
+  "selectors": {
+    "guard": {
+      "actions": {
+        "cash": 5
+      },
+      "control": -0.04,
+      "covered": 1,
+      "drag": 0.0,
+      "drawdown": 0.0,
+      "error": 0.0,
+      "false_count": 0,
+      "forecast": -0.04,
+      "negative_n": 0,
+      "pnl": 0.0,
+      "promoted": 0,
+      "regret": 0.0,
+      "research": 0.04,
+      "trades": 0,
+      "utility": -0.04
+    },
+    "max": {
+      "actions": {
+        "cash": 5
+      },
+      "control": -0.04,
+      "covered": 1,
+      "drag": 0.0,
+      "drawdown": 0.0,
+      "error": 0.0,
+      "false_count": 0,
+      "forecast": -0.04,
+      "negative_n": 0,
+      "pnl": 0.0,
+      "promoted": 0,
+      "regret": 0.0,
+      "research": 0.04,
+      "trades": 0,
+      "utility": -0.04
+    }
+  },
+  "stress": {
+    "base": -0.04,
+    "delay": -0.04,
+    "fee": -0.04,
+    "impact": -0.04,
+    "joint": -0.04,
+    "partial": -0.04,
+    "queue": -0.04,
+    "spread": -0.04
+  }
+}

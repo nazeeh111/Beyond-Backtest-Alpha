@@ -1,0 +1,441 @@
+{
+  "classes": {
+    "artifact": {
+      "actions": {
+        "cash": 120
+      },
+      "control": -0.04,
+      "covered": 1,
+      "drag": 0.0,
+      "drawdown": 0.0,
+      "error": 0.0,
+      "false_count": 0,
+      "forecast": -0.04,
+      "negative_n": 120,
+      "pnl": 0.0,
+      "promoted": 0,
+      "regret": 0.0,
+      "research": 0.04,
+      "trades": 0,
+      "utility": -0.04
+    },
+    "null": {
+      "actions": {
+        "cash": 120
+      },
+      "control": -0.04,
+      "covered": 1,
+      "drag": 0.0,
+      "drawdown": 0.0,
+      "error": 0.0,
+      "false_count": 0,
+      "forecast": -0.04,
+      "negative_n": 120,
+      "pnl": 0.0,
+      "promoted": 0,
+      "regret": 0.0444167,
+      "research": 0.04,
+      "trades": 0,
+      "utility": -0.04
+    },
+    "spurious": {
+      "actions": {
+        "cash": 55,
+        "search": 65
+      },
+      "active_coverage": 0,
+      "active_mae": 6.2027846,
+      "control": -1.5255896,
+      "covered": 0.4583333,
+      "drag": 0.2418167,
+      "drawdown": 1.2838583,
+      "error": -3.3598417,
+      "false_count": 65,
+      "forecast": 2.0767333,
+      "negative_n": 120,
+      "pnl": -1.2214417,
+      "promoted": 0.5416667,
+      "regret": 1.5640729,
+      "research": 0.0616667,
+      "trades": 20.9416667,
+      "utility": -1.6040729
+    },
+    "tradable": {
+      "actions": {
+        "cash": 35,
+        "search": 85
+      },
+      "active_coverage": 0.6941176,
+      "active_mae": 1.4063765,
+      "control": -2.8684708,
+      "covered": 0.7833333,
+      "drag": 0.3326833,
+      "drawdown": 0.583325,
+      "error": -0.82045,
+      "false_count": 0,
+      "forecast": 3.0346417,
+      "negative_n": 0,
+      "pnl": 2.282525,
+      "promoted": 0.7083333,
+      "regret": 0.8721271,
+      "research": 0.0683333,
+      "trades": 26.3583333,
+      "utility": 2.0683604
+    }
+  },
+  "cross": {
+    "evo_guard": -0.023599,
+    "evo_max": -0.0877187,
+    "pool_guard": 0.4407396,
+    "pool_max": 0.3541927,
+    "solo_guard": 0.4057656,
+    "solo_max": 0.1349219,
+    "stat_guard": -0.192974,
+    "stat_max": -0.2007969,
+    "team_guard": 0.1966094,
+    "team_max": -0.0664219
+  },
+  "inference": {
+    "estimate": 0.7510542,
+    "hi": 0.9071693,
+    "lo": 0.5951078,
+    "pairs": {
+      "pool-evo": [
+        0.453125,
+        0.123
+      ],
+      "pool-stat": [
+        0.5943516,
+        0.035
+      ],
+      "pool-team": [
+        0.3323724,
+        0.134
+      ],
+      "solo-evo": [
+        0.3260026,
+        0.73
+      ],
+      "solo-pool": [
+        -0.1271224,
+        0.62
+      ],
+      "solo-stat": [
+        0.4672292,
+        0.125
+      ],
+      "solo-team": [
+        0.20525,
+        0.647
+      ],
+      "stat-evo": [
+        -0.1412266,
+        0.77
+      ],
+      "team-evo": [
+        0.1207526,
+        1
+      ],
+      "team-stat": [
+        0.2619792,
+        0.56
+      ]
+    },
+    "superior": true
+  },
+  "policies": {
+    "cash": {
+      "actions": {
+        "cash": 480
+      },
+      "control": -0.04,
+      "covered": 1,
+      "drag": 0.0,
+      "drawdown": 0.0,
+      "error": 0.0,
+      "false_count": 0,
+      "forecast": -0.04,
+      "negative_n": 360,
+      "pnl": 0.0,
+      "promoted": 0,
+      "regret": 0.756226,
+      "research": 0.04,
+      "trades": 0,
+      "utility": -0.04
+    },
+    "challenge": {
+      "actions": {
+        "challenge": 480
+      },
+      "active_coverage": 0.9411765,
+      "active_mae": 0.3656471,
+      "control": -0.1491589,
+      "covered": 0.9979167,
+      "drag": 0.0053792,
+      "drawdown": 0.0042417,
+      "error": -0.00155,
+      "false_count": 0,
+      "forecast": -0.007475,
+      "negative_n": 360,
+      "pnl": 0.070975,
+      "promoted": 0.0354167,
+      "regret": 0.7263115,
+      "research": 0.08,
+      "trades": 0.4104167,
+      "utility": -0.0100854
+    },
+    "commit": {
+      "actions": {
+        "commit": 480
+      },
+      "active_coverage": 0.575,
+      "active_mae": 1.5680667,
+      "control": -1.9689927,
+      "covered": 0.575,
+      "drag": 0.252325,
+      "drawdown": 1.0934729,
+      "error": -1.2058917,
+      "false_count": 360,
+      "forecast": 1.0541187,
+      "negative_n": 360,
+      "pnl": -0.1117729,
+      "promoted": 1,
+      "regret": 1.1413672,
+      "research": 0.04,
+      "trades": 22.1270833,
+      "utility": -0.4251411
+    },
+    "fixed": {
+      "actions": {
+        "search": 480
+      },
+      "active_coverage": 0.5270833,
+      "active_mae": 1.920525,
+      "control": -2.247474,
+      "covered": 0.5270833,
+      "drag": 0.2988042,
+      "drawdown": 1.2677958,
+      "error": -1.631975,
+      "false_count": 360,
+      "forecast": 1.2939417,
+      "negative_n": 360,
+      "pnl": -0.2580333,
+      "promoted": 1,
+      "regret": 1.3712083,
+      "research": 0.08,
+      "trades": 25.9854167,
+      "utility": -0.6549823
+    },
+    "learned": {
+      "actions": {
+        "cash": 330,
+        "search": 150
+      },
+      "active_coverage": 0.3933333,
+      "active_mae": 3.48482,
+      "control": -1.1185151,
+      "covered": 0.8104167,
+      "drag": 0.143625,
+      "drawdown": 0.4667958,
+      "error": -1.0450729,
+      "false_count": 65,
+      "forecast": 1.2578437,
+      "negative_n": 360,
+      "pnl": 0.2652708,
+      "promoted": 0.3125,
+      "regret": 0.6201542,
+      "research": 0.0525,
+      "trades": 11.825,
+      "utility": 0.0960719
+    },
+    "search": {
+      "actions": {
+        "search": 480
+      },
+      "active_coverage": 0.5270833,
+      "active_mae": 1.920525,
+      "control": -2.247474,
+      "covered": 0.5270833,
+      "drag": 0.2988042,
+      "drawdown": 1.2677958,
+      "error": -1.631975,
+      "false_count": 360,
+      "forecast": 1.2939417,
+      "negative_n": 360,
+      "pnl": -0.2580333,
+      "promoted": 1,
+      "regret": 1.3712083,
+      "research": 0.08,
+      "trades": 25.9854167,
+      "utility": -0.6549823
+    }
+  },
+  "pools": {
+    "evo": {
+      "actions": {
+        "cash": 74,
+        "search": 22
+      },
+      "active_coverage": 0.4090909,
+      "active_mae": 3.6345455,
+      "control": -0.9494063,
+      "covered": 0.8645833,
+      "drag": 0.1310208,
+      "drawdown": 0.4320937,
+      "error": -0.8037917,
+      "false_count": 9,
+      "forecast": 0.8561562,
+      "negative_n": 72,
+      "pnl": 0.1015313,
+      "promoted": 0.2291667,
+      "regret": 0.6392813,
+      "research": 0.0491667,
+      "trades": 10.5833333,
+      "utility": -0.0556589
+    },
+    "pool": {
+      "actions": {
+        "cash": 58,
+        "search": 38
+      },
+      "active_coverage": 0.5263158,
+      "active_mae": 2.8807368,
+      "control": -1.2544427,
+      "covered": 0.8125,
+      "drag": 0.1489792,
+      "drawdown": 0.4535938,
+      "error": -1.0200833,
+      "false_count": 16,
+      "forecast": 1.5309479,
+      "negative_n": 72,
+      "pnl": 0.5666979,
+      "promoted": 0.3958333,
+      "regret": 0.4600078,
+      "research": 0.0558333,
+      "trades": 12.1979167,
+      "utility": 0.3974661
+    },
+    "solo": {
+      "actions": {
+        "cash": 58,
+        "search": 38
+      },
+      "active_coverage": 0.3947368,
+      "active_mae": 3.3218684,
+      "control": -1.4058307,
+      "covered": 0.7604167,
+      "drag": 0.1685833,
+      "drawdown": 0.5253333,
+      "error": -1.2576354,
+      "false_count": 16,
+      "forecast": 1.6593125,
+      "negative_n": 72,
+      "pnl": 0.4575104,
+      "promoted": 0.3958333,
+      "regret": 0.5953802,
+      "research": 0.0558333,
+      "trades": 13.8020833,
+      "utility": 0.2703437
+    },
+    "stat": {
+      "actions": {
+        "cash": 76,
+        "search": 20
+      },
+      "active_coverage": 0.25,
+      "active_mae": 4.4909,
+      "control": -0.7751068,
+      "covered": 0.84375,
+      "drag": 0.1136042,
+      "drawdown": 0.4239583,
+      "error": -0.9299583,
+      "false_count": 10,
+      "forecast": 0.8390625,
+      "negative_n": 72,
+      "pnl": -0.0425625,
+      "promoted": 0.2083333,
+      "regret": 0.7507734,
+      "research": 0.0483333,
+      "trades": 9.6145833,
+      "utility": -0.1968854
+    },
+    "team": {
+      "actions": {
+        "cash": 64,
+        "search": 32
+      },
+      "active_coverage": 0.3125,
+      "active_mae": 3.6639375,
+      "control": -1.2077891,
+      "covered": 0.7708333,
+      "drag": 0.1559375,
+      "drawdown": 0.499,
+      "error": -1.2138958,
+      "false_count": 14,
+      "forecast": 1.4037396,
+      "negative_n": 72,
+      "pnl": 0.2431771,
+      "promoted": 0.3333333,
+      "regret": 0.6553281,
+      "research": 0.0533333,
+      "trades": 12.9270833,
+      "utility": 0.0650938
+    }
+  },
+  "selectors": {
+    "guard": {
+      "actions": {
+        "cash": 185,
+        "search": 55
+      },
+      "active_coverage": 0.4,
+      "active_mae": 3.2177455,
+      "control": -0.8306698,
+      "covered": 0.8625,
+      "drag": 0.09585,
+      "drawdown": 0.2967833,
+      "error": -0.6958167,
+      "false_count": 22,
+      "forecast": 0.9353208,
+      "negative_n": 180,
+      "pnl": 0.2886708,
+      "promoted": 0.2291667,
+      "regret": 0.5217802,
+      "research": 0.0491667,
+      "trades": 8.1083333,
+      "utility": 0.1653083
+    },
+    "max": {
+      "actions": {
+        "cash": 145,
+        "search": 95
+      },
+      "active_coverage": 0.3894737,
+      "active_mae": 3.6394421,
+      "control": -1.4063604,
+      "covered": 0.7583333,
+      "drag": 0.1914,
+      "drawdown": 0.6368083,
+      "error": -1.3943292,
+      "false_count": 43,
+      "forecast": 1.5803667,
+      "negative_n": 180,
+      "pnl": 0.2418708,
+      "promoted": 0.3958333,
+      "regret": 0.7185281,
+      "research": 0.0558333,
+      "trades": 15.5416667,
+      "utility": 0.0268354
+    }
+  },
+  "stress": {
+    "base": 0.0960719,
+    "delay": -0.1045266,
+    "fee": -0.5080427,
+    "impact": -0.8472578,
+    "joint": -0.4273089,
+    "partial": 0.0687344,
+    "queue": -0.0254115,
+    "spread": -0.5080427
+  }
+}
